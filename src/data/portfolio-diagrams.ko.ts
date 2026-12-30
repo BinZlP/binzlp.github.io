@@ -8,8 +8,8 @@ type FigureText = Pick<Diagram, "alt" | "caption">;
 
 const projectText: Record<string, FigureText> = {
   inference: {
-    alt: "요청을 접수해 실행 작업을 배정하면 모델이 결과를 생성해 반환한다. 부하 테스트로 이 경로의 서빙 성능을 측정한다.",
-    caption: "Token Factory의 요청 처리 흐름과 성능 평가",
+    alt: "요청은 접근 제어와 라우팅을 거쳐 여러 추론 워커 중 하나로 전달된다. 응답을 시작하기 전에 실패한 요청은 다른 워커에서 재시도한다. 워커는 GPU 메모리, 호스트 메모리, 디스크의 KV 캐시를 재사용한다. 단계적 배포, 관측, 용량 평가, 복구 절차로 플랫폼을 운영한다.",
+    caption: "Token Factory의 요청 처리 흐름, KV 캐시 및 플랫폼 운영 구성",
   },
   "app-document-sharing": {
     alt: "에이전트가 MCP로 OpenAPI 앱을 찾고 문서를 검색한다. OpenFGA가 접근 권한을 확인하고, 문서 검색은 벡터 검색과 키워드 검색 결과를 결합한다.",
