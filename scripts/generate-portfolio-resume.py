@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "public" / "portfolio" / "hyungseok-han-resume.pdf"
 NAME = "Hyungseok Han"
 ROLE = "AI Infrastructure & Platform Engineer"
-UPDATED = "November 2026"
+UPDATED = "December 2026"
 PORTFOLIO = "https://binzlp.github.io/portfolio/"
 EMAIL = "binzip.studio@gmail.com"
 GITHUB = "https://github.com/BinZlP"
@@ -78,10 +78,10 @@ STYLES = {
     "employer": style("employer", 16, 20, face=SEMIBOLD),
     "date": style("date", 9, 13, color=MUTED, alignment=TA_RIGHT),
     "job": style("job", 10.2, 14, face=SEMIBOLD, spaceAfter=3),
-    "project": style("project", 10.5, 14, face=SEMIBOLD, spaceBefore=9, spaceAfter=2),
+    "project": style("project", 10.5, 14, face=SEMIBOLD, spaceBefore=6, spaceAfter=1),
     "body": style("body", 9.9, 14.1),
-    "bullet": style("bullet", 9.9, 14.1, leftIndent=12, bulletIndent=1,
-                    bulletFontName=REGULAR, bulletFontSize=9, spaceAfter=2),
+    "bullet": style("bullet", 9.9, 13.3, leftIndent=12, bulletIndent=1,
+                    bulletFontName=REGULAR, bulletFontSize=9, spaceAfter=1.5),
     "detail": style("detail", 9.4, 14, color=MUTED),
     "skill_label": style("skill label", 9.9, 14.1, face=SEMIBOLD),
 }
@@ -183,8 +183,12 @@ def build(output):
             "engineer-hours before rollout to 8 in the latest measured week.",
         ]),
         project("Token Factory (LLM inference platform)", [
-            "Built infrastructure to deploy and serve multiple LLMs. Compared serving designs by "
-            "model size and architecture to reduce GPU cost per token and improve service margins.",
+            "Designed and built a platform for serving multiple LLMs. Chose the routing design by "
+            "weighing load-test results alongside operational risk and maintenance effort.",
+            "Developed the service that verifies access tokens and designed token issuance, rotation, "
+            "and revocation. Applied access policies and encryption between internal services.",
+            "Designed the request path outside the GPU tier to keep serving when some components fail. "
+            "Introduced staged worker rollouts, tested backup restores, and planned cluster rebuilds.",
             "Co-developed a patch with the inference team that raised throughput from 93.3M to "
             "127.5M tokens/min in load tests. Integrated a fix for failures on client cancellation.",
         ]),
