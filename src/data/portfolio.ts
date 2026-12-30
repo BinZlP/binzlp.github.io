@@ -73,7 +73,7 @@ export const profile: PortfolioProfile = {
   email: "binzip.studio@gmail.com",
   github: "https://github.com/BinZlP",
   linkedin: "https://www.linkedin.com/in/hyungseok-han-aba694196/",
-  updated: "2026-11-25",
+  updated: "2026-12-30",
 };
 
 export const experience: PortfolioExperience[] = [
@@ -108,19 +108,24 @@ export const experience: PortfolioExperience[] = [
 export const projects: PortfolioProject[] = [
   {
     id: "inference",
-    title: "Token Factory: LLM inference platform optimization",
+    title: "Token Factory: LLM inference platform design and optimization",
     company: "Nota AI",
-    period: "Oct 2026 - Nov 2026",
-    role: "Platform Engineer / Inference Systems Engineer",
+    period: "Oct 2026 - Present",
+    role: "Platform Architect / Inference Infrastructure Engineer",
     summary:
-      "Built the foundation for serving multiple language models and worked with the inference team to improve throughput and reliability.",
+      `Designed and built an LLM inference platform, from request entry and routing to deployment, observability, and recovery. A patch co-developed with the inference team raised load-test throughput by ${tokenFactory.tokensPerMinute.percent}%.`,
     motivation: [
       "Launching an inference service required infrastructure and a platform for deploying and serving multiple models.",
       "GPU capacity was expensive. To maximize the service's margins, we needed to serve more tokens per GPU and lower the cost per token across models of different sizes and architectures.",
+      "With limited GPU capacity, replacing or losing a worker could not be allowed to interrupt the whole service.",
     ],
     description: [
-      "Designed the serving platform and its request-routing layer. Compared how candidate designs performed on the workloads they needed to support.",
-      "Traced a bottleneck with the inference team and co-developed a patch that removed repeated work from the serving path.",
+      "Architecture decisions: Compared routing designs on representative workloads, then chose one by weighing operational risk and maintenance effort alongside performance.",
+      "Capacity planning: Measured how concurrency and KV cache capacity affected latency and throughput, and used the results to plan serving capacity.",
+      "Reliability: Let workers finish in-flight requests before shutdown, retried requests that failed before a response started, and added detection and replacement of stalled workers.",
+      "Delivery: Managed cluster and service configuration in Git. Introduced staged rollouts that replace and evaluate a small part of the fleet before continuing.",
+      "Operations: Designed caller authentication, observability, backup, and cluster rebuild procedures.",
+      "Joint optimization: Traced a bottleneck with the inference team and co-developed a patch that removed repeated work from the serving path.",
     ],
     achievements: [
       {
@@ -132,7 +137,15 @@ export const projects: PortfolioProject[] = [
         text: `In a separate single-node test, the team's combined optimizations reached about ${tokenFactory.teamThroughputMultiple}× the throughput of the baseline inference engine, which already included the model provider's patches.`,
       },
       {
-        title: "Reliability",
+        title: "Worker replacement",
+        text: "No requests failed while workers were replaced in stages under test load.",
+      },
+      {
+        title: "Cache reuse after restarts",
+        text: "Made the on-disk KV cache reusable after a serving restart, which shortened time to first token for repeated prompts in testing.",
+      },
+      {
+        title: "Request cancellation",
         text: "Integrated a fix that let the service keep running when a client canceled a request.",
       },
     ],

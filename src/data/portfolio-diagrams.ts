@@ -7,8 +7,8 @@ export const projectDiagrams: Record<string, Diagram> = {
     src: "/portfolio/diagrams/inference-architecture.svg",
     width: 1120,
     height: 760,
-    alt: "Requests move from intake through work assignment to model execution. Responses return to the caller, while load testing measures serving performance.",
-    caption: "Token Factory / Serving and performance evaluation",
+    alt: "Requests pass through access control and routing to one of several inference workers. Requests that fail before a response starts are retried on another worker. Workers reuse a KV cache across GPU memory, host memory, and disk. Staged delivery, observability, capacity evaluation, and recovery support the platform.",
+    caption: "Token Factory / Request path, KV cache, and platform operations",
   },
   "app-document-sharing": {
     src: "/portfolio/diagrams/app-document-sharing.svg",
