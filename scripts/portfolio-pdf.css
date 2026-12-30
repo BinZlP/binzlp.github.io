@@ -92,3 +92,6 @@ html:lang(ko) .case-row p strong { display: block; }
 .rows > div { display: grid; grid-template-columns: 122pt 1fr; gap: 13pt;
   border-top: .65pt solid #d1d9e3; padding: 6.5pt 0; break-inside: avoid; }
 .rows dt { color: #21334a; }
+
+/* Keep each achievement title with its text. */
+.case-row p { break-inside: avoid; }

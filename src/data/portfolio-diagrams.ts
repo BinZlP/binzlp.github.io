@@ -7,8 +7,8 @@ export const projectDiagrams: Record<string, Diagram> = {
     src: "/portfolio/diagrams/inference-architecture.svg",
     width: 1120,
     height: 760,
-    alt: "Requests pass through access control and routing to one of several inference workers. Requests that fail before a response starts are retried on another worker. Workers reuse a KV cache across GPU memory, host memory, and disk. Staged delivery, observability, capacity evaluation, and recovery support the platform.",
-    caption: "Token Factory / Request path, KV cache, and platform operations",
+    alt: "Clients reach redundant gateways through a primary or alternate entry path. A redundant authentication service verifies tokens before requests are routed to inference workers. Failed requests can be retried before a response starts. Disaster recovery covers external monitoring, failure assessment, cluster rebuild, and traffic switchover.",
+    caption: "Token Factory / Request path, access control, and disaster recovery",
   },
   "app-document-sharing": {
     src: "/portfolio/diagrams/app-document-sharing.svg",
