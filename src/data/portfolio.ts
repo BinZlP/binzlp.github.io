@@ -113,18 +113,20 @@ export const projects: PortfolioProject[] = [
     period: "Oct 2026 - Present",
     role: "Platform Architect / Inference Infrastructure Engineer",
     summary:
-      `Designed and built an LLM inference platform, from request entry and routing to deployment, observability, and recovery. A patch co-developed with the inference team raised load-test throughput by ${tokenFactory.tokensPerMinute.percent}%.`,
+      `Designed and built an LLM inference platform covering access control, routing, deployment, high availability, and disaster recovery. A patch co-developed with the inference team raised load-test throughput by ${tokenFactory.tokensPerMinute.percent}%.`,
     motivation: [
       "Launching an inference service required infrastructure and a platform for deploying and serving multiple models.",
       "GPU capacity was expensive. To maximize the service's margins, we needed to serve more tokens per GPU and lower the cost per token across models of different sizes and architectures.",
-      "With limited GPU capacity, replacing or losing a worker could not be allowed to interrupt the whole service.",
+      "With limited GPU capacity, the service had to keep running when a worker was replaced or a platform component failed.",
     ],
     description: [
       "Architecture decisions: Compared routing designs on representative workloads, then chose one by weighing operational risk and maintenance effort alongside performance.",
       "Capacity planning: Measured how concurrency and KV cache capacity affected latency and throughput, and used the results to plan serving capacity.",
-      "Reliability: Let workers finish in-flight requests before shutdown, retried requests that failed before a response started, and added detection and replacement of stalled workers.",
+      "Worker reliability: Let workers finish in-flight requests before shutdown, retried requests that failed before a response started, and added detection and replacement of stalled workers.",
       "Delivery: Managed cluster and service configuration in Git. Introduced staged rollouts that replace and evaluate a small part of the fleet before continuing.",
-      "Operations: Designed caller authentication, observability, backup, and cluster rebuild procedures.",
+      "Authentication and access control: Designed how access tokens are issued, rotated, and revoked, and developed the service that verifies them. Restricted the paths callers can reach and applied encryption and access policies between internal services.",
+      "High availability: Outside the GPU tier, designed the request path to keep serving when some components fail. Entry points, gateways, and authentication run as multiple instances, and requests still reach workers if the routing component is unavailable. Chose the entry design by comparing candidates in node-isolation tests.",
+      "Disaster recovery: Set up monitoring from outside the cluster and encrypted backups, and tested restoring them. Designed a procedure for building a replacement cluster and switching traffic when the original cannot be recovered.",
       "Joint optimization: Traced a bottleneck with the inference team and co-developed a patch that removed repeated work from the serving path.",
     ],
     achievements: [
